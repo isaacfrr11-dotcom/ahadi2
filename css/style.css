@@ -80,11 +80,16 @@ img { max-width: 100%; display: block; }
   z-index: -5;
 }
 .bg-home::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(10, 10, 15, 0.55), rgba(10, 10, 15, 0.85));
-  pointer-events: none;
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(10, 10, 15, 0.15) 0%,
+        rgba(10, 10, 15, 0.35) 55%,
+        rgba(10, 10, 15, 0.75) 100%
+    );
+    pointer-events: none;
 }
 
 .barbeiro-nevoa {
