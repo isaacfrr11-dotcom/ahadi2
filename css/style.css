@@ -93,15 +93,15 @@ img { max-width: 100%; display: block; }
 }
 
 .barbeiro-nevoa {
-  position: fixed;
-  right: 4%;
-  top: 10%;
-  width: 40%;
-  z-index: -4;
-  opacity: 0.28;
-  filter: blur(2px) brightness(1.1) contrast(1.05);
-  mix-blend-mode: screen;
-  pointer-events: none;
+    position: fixed;
+    right: 4%;
+    top: 10%;
+    width: 40%;
+    z-index: -4;
+    opacity: 0.35;
+    filter: blur(1.8px) brightness(1.2) contrast(1.1);
+    mix-blend-mode: screen;
+    pointer-events: none;
 }
 
 /* ============================================================
