@@ -73,20 +73,24 @@ img { max-width: 100%; display: block; }
 /* ============================================================
    BACKGROUND E IMAGEM
    ============================================================ */
+/* ============================================================
+   BACKGROUND E IMAGEM (ajustado — imagem visível no topo)
+   ============================================================ */
 .bg-home {
-  position: fixed;
-  inset: 0;
-  background: url('../images/BG.jpg') no-repeat center/cover;
-  z-index: -5;
+    position: fixed;
+    inset: 0;
+    background: url('../images/BG.jpg') no-repeat center/cover;
+    z-index: -5;
 }
+
 .bg-home::after {
     content: '';
     position: absolute;
     inset: 0;
     background: linear-gradient(
         180deg,
-        rgba(10, 10, 15, 0.15) 0%,
-        rgba(10, 10, 15, 0.35) 55%,
+        transparent 0%,
+        rgba(10, 10, 15, 0.25) 50%,
         rgba(10, 10, 15, 0.75) 100%
     );
     pointer-events: none;
@@ -351,22 +355,31 @@ img { max-width: 100%; display: block; }
 }
 
 .hero-section {
-  height: 70vh;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  text-align: right;
-  flex-direction: column;
-  padding-right: 10%;
-  padding-top: 10px;
+    height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    text-align: right;
+    flex-direction: column;
+    padding-right: 10%;
+    padding-top: 10px;
 }
+
 .hero-section h1 {
-  font-size: clamp(2rem, 5vw, 3.4rem);
-  color: var(--text);
-  margin: 0 0 12px;
-  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6);
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    color: #F5F3FF;
+    margin: 0 0 12px;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6), 0 4px 40px rgba(0, 0, 0, 0.4);
+    /* Dois text-shadows empilhados garantem legibilidade
+       mesmo sobre áreas claras da foto */
 }
-.hero-section p { color: var(--text-muted); margin: 0; font-size: 1.05rem; }
+
+.hero-section p {
+    color: rgba(245, 243, 255, 0.85);
+    margin: 0;
+    font-size: 1.05rem;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.7);
+}
 
 /* ============================================================
    SEÇÃO VIP
