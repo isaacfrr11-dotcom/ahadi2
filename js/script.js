@@ -5,7 +5,9 @@ let selectedElement = null;
 let bookedTimes = [];
 let cart = JSON.parse(localStorage.getItem('cartItems')) || [];
 //const BASE_URL = 'https://ahadi2-backend.onrender.com';
-const BASE_URL = 'http://localhost:3000';
+const BASE_URL = window.location.hostname === 'localhost'
+  ? 'http://localhost:3000'
+  : 'https://ahadi2-backend.onrender.com';
 
 /* ---------------------------------------------------- */
 /* ---------------- 1. NAVIGATION --------------------- */
@@ -116,41 +118,43 @@ function login() {
 
     const loginData = { usuarioOuEmail, senha };
 
-   fetch(`${BASE_URL}/api/login`, {
-    method: 'POST',
-    headers: {
-        'Content-Type': 'application/json'
-    },
-    body: JSON.stringify(loginData)
-})
-.then(response => response.json())
-.then(data => {
-if (data.success) {
-    alert('Login realizado com sucesso!');
-    
-    const panel = document.querySelector('.login-panel');
-    if (panel) {
-        panel.classList.remove('open');
-        // Removemos o style.display = 'none' daqui
+  function login() {
+    const usuarioOuEmail = document.getElementById('loginUser').value.trim();
+    const senha = document.getElementById('loginPass').value;
+
+    if (!usuarioOuEmail || !senha) {
+        alert("Por favor, preencha todos os campos.");
+        return;
     }
 
-    document.getElementById('login-icon').style.display = 'none';
-    document.getElementById('create-account-btn').style.display = 'none';
-    
-    const userStatus = document.getElementById('user-status');
-    const userNameSpan = document.getElementById('logged-in-user-name');
-    
-    if (userStatus && userNameSpan) {
-        userNameSpan.innerText = data.usuario.nome;
-        userStatus.style.display = 'flex';
-    }
-} else {
-    alert('Erro: ' + data.message);
-}
+    fetch(`${BASE_URL}/api/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ usuarioOuEmail, senha })
+    })
+    .then(async response => {
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+            throw new Error(data.message || `Erro ${response.status}`);
+        }
+        return data;
+    })
+    .then(data => {
+        if (!data.success) {
+            alert('Erro: ' + (data.message || 'Usuário ou senha inválidos.'));
+            return;
+        }
 
-})
-.catch(error => console.error('Erro no fetch:', error));
+        alert('Login realizado com sucesso!');
+        localStorage.setItem('ahadi_user', JSON.stringify(data.usuario));
 
+        document.querySelector('.login-panel').classList.remove('open');
+        updateHeaderForLoginStatus(true);
+    })
+    .catch(error => {
+        console.error('Erro no login:', error);
+        alert('Não foi possível conectar ao servidor. Tente novamente em alguns segundos.\n\nDetalhe: ' + error.message);
+    });
 }
     
 function createAccount() {
@@ -164,27 +168,29 @@ function createAccount() {
         return;
     }
 
-    const userData = { nome, email, usuario, senha };
-
     fetch(`${BASE_URL}/api/criar-conta`, {
-    method: 'POST',
-    headers: {
-        'Content-Type': 'application/json'
-    },
-    body: JSON.stringify(userData)
-})
-.then(response => response.json())
-.then(data => {
-    if (data.success) {
-        alert('Conta criada com sucesso! Agora você pode fazer login.');
-    } else {
-        alert('Erro ao criar conta: ' + data.message);
-    }
-})
-.catch(error => console.error('Erro:', error));
-
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nome, email, usuario, senha })
+    })
+    .then(async response => {
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.message || `Erro ${response.status}`);
+        return data;
+    })
+    .then(data => {
+        if (data.success) {
+            alert('Conta criada com sucesso! Agora você pode fazer login.');
+            closeCreateAccount();
+        } else {
+            alert('Erro ao criar conta: ' + (data.message || 'desconhecido'));
+        }
+    })
+    .catch(error => {
+        console.error('Erro:', error);
+        alert('Falha ao criar conta. Detalhe: ' + error.message);
+    });
 }
-
 
 /* ---------------------------------------------------- */
 /* ---------------- 3. AGENDAMENTO -------------------- */
@@ -685,9 +691,7 @@ function removeItemFromCart(index) {
  * dentro do modal do carrinho (#modalCart).
  */
 function updateCartDisplay() {
-    const cartList = document.getElementById('cartItems');
-    const finalTotalElement = document.getElementById('cartTotal');
-
+    
     if (!cartList || !finalTotalElement) return;
 
     let total = 0;
@@ -768,19 +772,11 @@ function loginGoogle() {
 }
 
 function logout() {
-    const userStatus = document.getElementById('user-status');
-    if (userStatus) userStatus.style.display = 'none';
-
-    const loginIcon = document.getElementById('login-icon');
-    const createBtn = document.getElementById('create-account-btn');
-    
-    if (loginIcon) loginIcon.style.display = 'block';
-    if (createBtn) createBtn.style.display = 'block';
-
-    const userNameSpan = document.getElementById('logged-in-user-name');
-    if (userNameSpan) userNameSpan.innerText = 'Usuário';
-    
-    alert('Sessão encerrada com sucesso!');
+    localStorage.removeItem('ahadi_user');
+    updateHeaderForLoginStatus(false);
+    closeLoginPanel();
+    showSection('home-section');
+    alert('Você foi desconectado.');
 }
 
 function copyPixCodeCart() {
@@ -841,11 +837,6 @@ function checkout() {
         }
     });
 }
-
-
-    // Limpa o carrinho após checkout
-    cart = [];{
-    localStorage.setItem('cartItems', JSON.stringify(cart));
 
     // Atualiza o ícone do carrinho
     if (cartCountElement) {
