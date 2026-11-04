@@ -87,12 +87,11 @@ img { max-width: 100%; display: block; }
     content: '';
     position: absolute;
     inset: 0;
-    /* Gradiente lateral: escuro à esquerda (onde fica o texto) e transparente à direita */
     background: linear-gradient(
         90deg,
-        rgba(10, 10, 15, 0.92) 0%,
-        rgba(10, 10, 15, 0.75) 35%,
-        rgba(10, 10, 15, 0.35) 65%,
+        rgba(10, 10, 15, 0.94) 0%,
+        rgba(10, 10, 15, 0.78) 35%,
+        rgba(10, 10, 15, 0.40) 65%,
         rgba(10, 10, 15, 0.15) 100%
     );
     pointer-events: none;
@@ -313,6 +312,7 @@ img { max-width: 100%; display: block; }
     z-index: 10;
     background: rgba(10, 10, 15, 0.82);
     backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid rgba(212, 175, 55, 0.12);
 }
 
@@ -322,6 +322,7 @@ img { max-width: 100%; display: block; }
     font-weight: 700;
     color: var(--text);
     letter-spacing: 0.02em;
+    text-decoration: none;
 }
 
 .navbar .nav-links {
@@ -336,6 +337,7 @@ img { max-width: 100%; display: block; }
     border-radius: 999px;
     font-size: 14px;
     font-weight: 500;
+    cursor: pointer;
     transition: color var(--transition), background var(--transition);
 }
 .navbar .nav-links a:hover,
@@ -343,8 +345,6 @@ img { max-width: 100%; display: block; }
     color: var(--text);
     background: rgba(255, 255, 255, 0.06);
 }
-
-.navbar .btn-vip-header { margin-left: 12px; }
 
 /* ============================================================
    CONTEÚDO / SEÇÕES
@@ -373,26 +373,45 @@ img { max-width: 100%; display: block; }
   padding: 0;
 }
 
+/* ============================================================
+   HERO (topo da home, estilo referência)
+   ============================================================ */
+/* ============================================================
+   HERO (topo da home — desktop)
+   ============================================================ */
 .hero-section {
-    height: 60vh;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: flex-start;
     text-align: left;
-    padding: 0 6% 0 10%;
-    max-width: 800px;
+    padding: 120px 8% 60px 10%;
+    max-width: 780px;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 7px 16px;
+    border: 1px solid var(--gold-border);
+    border-radius: 999px;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: rgba(212, 175, 55, 0.08);
+    backdrop-filter: blur(4px);
 }
 
 .hero-section h1 {
-    font-size: clamp(2rem, 8vw, 2.8rem);
+    font-size: clamp(2.4rem, 5.5vw, 4rem);
     line-height: 1.05;
     color: #F5F3FF;
     margin: 18px 0 16px;
     text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6);
 }
 
-/* Destaque dourado na segunda linha (ex.: "A PROFESSIONAL LOOK") */
 .hero-section h1 .highlight {
     color: var(--gold);
     display: block;
@@ -406,21 +425,6 @@ img { max-width: 100%; display: block; }
     text-shadow: 0 1px 12px rgba(0, 0, 0, 0.7);
 }
 
-/* Badge "PREMIUM GROOMING EXPERIENCE" */
-.hero-badge {
-    display: inline-block;
-    padding: 7px 16px;
-    border: 1px solid var(--gold-border);
-    border-radius: 999px;
-    color: var(--gold);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    background: rgba(212, 175, 55, 0.08);
-}
-
-/* Botões do hero */
 .hero-buttons {
     display: flex;
     gap: 14px;
@@ -438,11 +442,45 @@ img { max-width: 100%; display: block; }
     transition: all var(--transition);
     font-family: inherit;
 }
+
 .hero-buttons .btn-outline:hover {
     border-color: var(--gold);
     color: var(--gold);
 }
 
+/* ============================================================
+   STATS BAR (40+, 25+, 999+)
+   ============================================================ */
+.stats-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    background: rgba(21, 18, 28, 0.85);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(212, 175, 55, 0.15);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: var(--radius-lg);
+    position: relative;
+    z-index: 1;
+}
+
+.stat-item { text-align: center; }
+.stat-item .num {
+    font-family: var(--font-title);
+    font-size: 2.4rem;
+    color: var(--gold);
+    font-weight: 700;
+    line-height: 1;
+}
+.stat-item .label {
+    color: var(--text-muted);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    margin-top: 6px;
+}
 /* ============================================================
    SEÇÃO VIP
    ============================================================ */
@@ -877,11 +915,20 @@ img { max-width: 100%; display: block; }
   .horario-btn { width: 100%; max-width: 320px; }
   .header-actions { right: 12px; top: 12px; }
   .col-horarios .lista > div { width: 100%; }
-  .hero-section { padding-right: 6%; height: 60vh; }
   .page-content { padding: 16px; }
   .section-card { padding: 22px 18px; border-radius: var(--radius); }
-  .navbar a { margin: 0 4px; padding: 6px 10px; font-size: 13px; }
   .login-panel { right: 12px; width: calc(100vw - 24px); max-width: 320px; }
+
+  /* Hero no mobile */
+  .hero-section {
+    min-height: 80vh;
+    padding: 100px 24px 60px;
+  }
+  .hero-section h1 { font-size: clamp(2rem, 8vw, 2.8rem); }
+
+  /* Navbar no mobile */
+  .navbar { padding: 14px 18px; }
+  .navbar .nav-links a { padding: 6px 8px; font-size: 13px; }
 }
 
 @media (max-width: 480px) {
