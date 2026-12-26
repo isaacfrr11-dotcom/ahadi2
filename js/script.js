@@ -1,5 +1,20 @@
+/* ============================================================
+   VARIÁVEIS GLOBAIS
+   ============================================================ */
+let selectedTime = null;
+let selectedElement = null;
+let bookedTimes = [];
+let currentCategory = 'todas';
+let cart = JSON.parse(localStorage.getItem('cartItems')) || [];
+
+const BASE_URL = window.location.hostname === 'localhost'
+  ? 'http://localhost:3000'
+  : 'https://ahadi2-backend.onrender.com';
+
+/* ============================================================
+   LISTA COMPLETA DE PRODUTOS (219 ITENS)
+   ============================================================ */
 const produtos = [
-    // PITEIRAS (1 a 41)
     { id: 1, title: "A-PITEIRA (GORILA) EXTRA LONGA", price: "R$ 8,00", category: "piteiras", imageName: "01.jpg" },
     { id: 2, title: "A-PITEIRA CLÁSSICA (PEQUENA)", price: "R$ 8,00", category: "piteiras", imageName: "02.jpg" },
     { id: 3, title: "A-PITEIRA SADHU (EXTRA LONGA)", price: "R$ 8,00", category: "piteiras", imageName: "03.jpg" },
@@ -41,8 +56,6 @@ const produtos = [
     { id: 39, title: "PITEIRA VIDRO SIMPLES TRANSPARENTE (FINA)", price: "R$ 15,00", category: "piteiras", imageName: "39.jpg" },
     { id: 40, title: "PITEIRA VIDRO TRANSPARENTE GRANDE", price: "R$ 30,00", category: "piteiras", imageName: "40.jpg" },
     { id: 41, title: "PITEIRA VIDRO TONABE", price: "R$ 30,00", category: "piteiras", imageName: "41.jpg" },
-
-    // SEDAS (42 a 95)
     { id: 42, title: "bem bolado Brown Large", price: "R$ 6,00", category: "sedas", imageName: "42.jpg" },
     { id: 43, title: "Pop Large Verde", price: "R$ 6,70", category: "sedas", imageName: "43.jpg" },
     { id: 44, title: "Pop Slim Laranja", price: "R$ 6,00", category: "sedas", imageName: "44.jpg" },
@@ -97,8 +110,6 @@ const produtos = [
     { id: 93, title: "Tatudobem Brow", price: "R$ 6,00", category: "sedas", imageName: "93.jpg" },
     { id: 94, title: "Tatudobem Slim Amarela", price: "R$ 5,00", category: "sedas", imageName: "94.jpg" },
     { id: 95, title: "Tatudobem Verde", price: "R$ 6,00", category: "sedas", imageName: "95.jpg" },
-
-    // TABACOS (96 a 118)
     { id: 96, title: "La Revolución Onsa", price: "R$ 24,00", category: "tabacos", imageName: "96.jpg" },
     { id: 97, title: "Santorini", price: "R$ 30,00", category: "tabacos", imageName: "97.jpg" },
     { id: 98, title: "Veio Pimenta", price: "R$ 25,00", category: "tabacos", imageName: "98.jpg" },
@@ -122,8 +133,6 @@ const produtos = [
     { id: 116, title: "Tabaquin", price: "R$ 25,00", category: "tabacos", imageName: "116.jpg" },
     { id: 117, title: "Tabear", price: "R$ 23,00", category: "tabacos", imageName: "117.jpg" },
     { id: 118, title: "Tog", price: "R$ 28,00", category: "tabacos", imageName: "118.jpg" },
-
-    // CHARUTOS (119 a 129)
     { id: 119, title: "Dona Flor Robusto", price: "R$ 59,99", category: "charutos", imageName: "119.jpg" },
     { id: 120, title: "Dona Flor Corona", price: "R$ 179,99", category: "charutos", imageName: "120.jpg" },
     { id: 121, title: "Alonso Menendez CC", price: "R$ 49,99", category: "charutos", imageName: "121.jpg" },
@@ -135,25 +144,17 @@ const produtos = [
     { id: 127, title: "Monte Pascoal", price: "R$ 89,99", category: "charutos", imageName: "127.jpg" },
     { id: 128, title: "Petit Lonsdale", price: "R$ 44,99", category: "charutos", imageName: "128.jpg" },
     { id: 129, title: "NUB", price: "R$ 100,00", category: "charutos", imageName: "129.jpg" },
-
-    // INCENSOS (130 a 132)
     { id: 130, title: "Alfazema", price: "R$ 15,00", category: "incensos", imageName: "130.jpg" },
     { id: 131, title: "Palo Santo", price: "R$ 15,00", category: "incensos", imageName: "131.jpg" },
     { id: 132, title: "Sândalo", price: "R$ 15,00", category: "incensos", imageName: "132.jpg" },
-
-    // CLIPPERS (133 a 135)
     { id: 133, title: "Clipper Recarregável Grande", price: "R$ 12,00", category: "clippers", imageName: "133.jpg" },
     { id: 134, title: "Clipper Tradicional", price: "R$ 10,00", category: "clippers", imageName: "134.jpg" },
     { id: 135, title: "Clipper PUFF", price: "R$ 45,00", category: "clippers", imageName: "135.jpg" },
-
-    // MAÇARICOS (136 a 140)
     { id: 136, title: "Maçarico Metal", price: "R$ 30,00", category: "macaricos", imageName: "136.jpg" },
     { id: 137, title: "Maçarico Fire", price: "R$ 30,00", category: "macaricos", imageName: "137.jpg" },
     { id: 138, title: "Maçarico Zengaz", price: "R$ 30,00", category: "macaricos", imageName: "138.jpg" },
     { id: 139, title: "Maçarico Sadhu", price: "R$ 50,00", category: "macaricos", imageName: "139.jpg" },
     { id: 140, title: "Maçarico Zengaz 1 Flame", price: "R$ 130,00", category: "macaricos", imageName: "140.jpg" },
-
-    // CUIAS (141 a 149)
     { id: 141, title: "Cuia Gelo", price: "R$ 35,00", category: "cuias", imageName: "141.jpg" },
     { id: 142, title: "Cuia Sadhu Silicone", price: "R$ 30,00", category: "cuias", imageName: "142.jpg" },
     { id: 143, title: "Cuia Cerâmica Grande", price: "R$ 150,00", category: "cuias", imageName: "143.jpg" },
@@ -163,8 +164,6 @@ const produtos = [
     { id: 147, title: "Cuia Cerâmica Pequena", price: "R$ 50,00", category: "cuias", imageName: "147.jpg" },
     { id: 148, title: "Cuia Tabear G", price: "R$ 20,00", category: "cuias", imageName: "148.jpg" },
     { id: 149, title: "Cuia Tonabe", price: "R$ 20,00", category: "cuias", imageName: "149.jpg" },
-
-    // BANDEJAS (150 a 156)
     { id: 150, title: "Sadhu Grande", price: "R$ 65,00", category: "bandejas", imageName: "150.jpg" },
     { id: 151, title: "Sadhu Média", price: "R$ 40,00", category: "bandejas", imageName: "151.jpg" },
     { id: 152, title: "Papelito M", price: "R$ 50,00", category: "bandejas", imageName: "152.jpg" },
@@ -172,8 +171,6 @@ const produtos = [
     { id: 154, title: "Sadhu Grande (outra ref.)", price: "R$ 70,00", category: "bandejas", imageName: "154.jpg" },
     { id: 155, title: "Sadhu M", price: "R$ 50,00", category: "bandejas", imageName: "155.jpg" },
     { id: 156, title: "Sadhu P", price: "R$ 50,00", category: "bandejas", imageName: "156.jpg" },
-
-    // CASES (157 a 167)
     { id: 157, title: "Hello Kitty", price: "R$ 40,00", category: "cases", imageName: "157.jpg" },
     { id: 158, title: "Sadhu Impermeável Grande", price: "R$ 90,00", category: "cases", imageName: "158.jpg" },
     { id: 159, title: "Puff Grande Black", price: "R$ 120,00", category: "cases", imageName: "159.jpg" },
@@ -185,8 +182,6 @@ const produtos = [
     { id: 165, title: "Tonabe Grande", price: "R$ 45,00", category: "cases", imageName: "165.jpg" },
     { id: 166, title: "Tonabe Colors", price: "R$ 40,00", category: "cases", imageName: "166.jpg" },
     { id: 167, title: "Guru Spirit Black", price: "R$ 40,00", category: "cases", imageName: "167.jpg" },
-
-    // SLICKS (168 a 186)
     { id: 168, title: "Slick Squad 10ml", price: "R$ 30,00", category: "slicks", imageName: "168.jpg" },
     { id: 169, title: "Slick Cultura Dab Abelha", price: "R$ 35,00", category: "slicks", imageName: "169.jpg" },
     { id: 170, title: "Slick Lego", price: "R$ 50,00", category: "slicks", imageName: "170.jpg" },
@@ -206,8 +201,6 @@ const produtos = [
     { id: 184, title: "Slick Patinho Divisória", price: "R$ 50,00", category: "slicks", imageName: "184.jpg" },
     { id: 185, title: "Slick Sadhu Nuvem 22ml", price: "R$ 35,00", category: "slicks", imageName: "185.jpg" },
     { id: 186, title: "Slick Sadhu Silicone 11ml", price: "R$ 30,00", category: "slicks", imageName: "186.jpg" },
-
-    // ACESSÓRIOS (187 a 219)
     { id: 187, title: "Bolador Hitobacco King Size", price: "R$ 40,00", category: "acessorios", imageName: "187.jpg" },
     { id: 188, title: "Bolador Hitobacco Pequeno", price: "R$ 35,00", category: "acessorios", imageName: "188.jpg" },
     { id: 189, title: "Bongs Pequenos", price: "R$ 60,00", category: "acessorios", imageName: "189.jpg" },
@@ -242,3 +235,386 @@ const produtos = [
     { id: 218, title: "Dichavador Grinder Kings", price: "R$ 15,00", category: "acessorios", imageName: "218.jpg" },
     { id: 219, title: "Dichavador Tonabe Colorido", price: "R$ 40,00", category: "acessorios", imageName: "219.jpg" }
 ];
+
+/* ============================================================
+   1. NAVEGAÇÃO
+   ============================================================ */
+function showSection(sectionId) {
+  document.querySelectorAll('.section-card').forEach(sec => sec.style.display = 'none');
+  const el = document.getElementById(sectionId);
+  if (el) el.style.display = 'block';
+  window.scrollTo(0, 0);
+
+  const navLinks = document.querySelectorAll('.navbar .nav-links a');
+  navLinks.forEach(a => a.classList.remove('active'));
+  const map = {
+    'home-section': 0,
+    'barbearia-section': 1,
+    'produtos-section': 2,
+    'vip-section': 3
+  };
+  if (navLinks[map[sectionId]]) navLinks[map[sectionId]].classList.add('active');
+
+  if (sectionId === 'barbearia-section') generateSchedule();
+  if (sectionId === 'produtos-section') renderProducts();
+}
+
+/* ============================================================
+   2. LOGIN / CONTA
+   ============================================================ */
+window.addEventListener('DOMContentLoaded', () => {
+  checkLoginStatusOnLoad();
+  showSection('home-section');
+  generateSchedule();
+  updateCartCount();
+  renderCart();
+});
+
+function checkLoginStatusOnLoad() {
+  updateHeaderForLoginStatus(!!localStorage.getItem('ahadi_user'));
+}
+
+function updateHeaderForLoginStatus(isLoggedIn) {
+  const loginIcon = document.getElementById('login-icon');
+  const createAccountBtn = document.getElementById('create-account-btn');
+  const userStatus = document.getElementById('user-status');
+  const userNameElement = document.getElementById('logged-in-user-name');
+
+  if (loginIcon) loginIcon.style.display = isLoggedIn ? 'none' : 'inline-flex';
+  if (createAccountBtn) createAccountBtn.style.display = isLoggedIn ? 'none' : 'inline-block';
+  if (userStatus) userStatus.style.display = isLoggedIn ? 'flex' : 'none';
+
+  if (isLoggedIn) {
+    try {
+      const user = JSON.parse(localStorage.getItem('ahadi_user') || '{}');
+      if (userNameElement) {
+        const name = user.nome ? user.nome.split(' ')[0] : (user.usuario || 'Usuário');
+        userNameElement.textContent = name.charAt(0).toUpperCase() + name.slice(1);
+      }
+    } catch {}
+  }
+}
+
+function openCreateAccount() {
+  const m = document.getElementById('modalCreateAccount');
+  if (m) m.style.display = 'flex';
+}
+function closeCreateAccount() {
+  const m = document.getElementById('modalCreateAccount');
+  if (m) m.style.display = 'none';
+}
+
+function openLoginPanel() {
+  const p = document.querySelector('.login-panel');
+  if (p) p.classList.add('open');
+}
+function closeLoginPanel() {
+  const p = document.querySelector('.login-panel');
+  if (p) p.classList.remove('open');
+}
+
+function loginGoogle() {
+  alert('O login via Google está sendo configurado. Use usuário e senha por enquanto.');
+}
+
+function login() {
+  const usuarioOuEmail = document.getElementById('loginUser').value.trim();
+  const senha = document.getElementById('loginPass').value;
+
+  if (!usuarioOuEmail || !senha) {
+    alert('Por favor, preencha todos os campos.');
+    return;
+  }
+
+  fetch(`${BASE_URL}/api/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ usuarioOuEmail, senha })
+  })
+    .then(async response => {
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.message || `Erro ${response.status}`);
+      return data;
+    })
+    .then(data => {
+      if (!data.success) {
+        alert('Erro: ' + (data.message || 'Usuário ou senha inválidos.'));
+        return;
+      }
+      localStorage.setItem('ahadi_user', JSON.stringify(data.usuario));
+      closeLoginPanel();
+      updateHeaderForLoginStatus(true);
+      alert('Login realizado com sucesso!');
+    })
+    .catch(error => {
+      alert('Não foi possível conectar ao servidor. Detalhe: ' + error.message);
+    });
+}
+
+function createAccount() {
+  const nome = document.getElementById('newName').value.trim();
+  const email = document.getElementById('newEmail').value.trim();
+  const usuario = document.getElementById('newUser').value.trim();
+  const senha = document.getElementById('newPass').value;
+
+  if (!nome || !email || !usuario || !senha) {
+    alert('Preencha todos os campos.');
+    return;
+  }
+
+  fetch(`${BASE_URL}/api/criar-conta`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ nome, email, usuario, senha })
+  })
+    .then(async response => {
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.message || `Erro ${response.status}`);
+      return data;
+    })
+    .then(data => {
+      if (data.success) {
+        alert('Conta criada com sucesso! Agora faça login.');
+        closeCreateAccount();
+      } else {
+        alert('Erro ao criar conta: ' + (data.message || 'desconhecido'));
+      }
+    })
+    .catch(error => alert('Falha ao criar conta: ' + error.message));
+}
+
+function logout() {
+  localStorage.removeItem('ahadi_user');
+  updateHeaderForLoginStatus(false);
+  closeLoginPanel();
+  showSection('home-section');
+  alert('Você foi desconectado.');
+}
+
+/* ============================================================
+   3. AGENDAMENTO
+   ============================================================ */
+const availableTimes = [
+  { time: '09:00', type: 'manha' },
+  { time: '10:00', type: 'manha' },
+  { time: '11:00', type: 'manha' },
+  { time: '12:00', type: 'manha' },
+  { time: '13:00', type: 'tarde' },
+  { time: '14:00', type: 'tarde' },
+  { time: '15:00', type: 'tarde' },
+  { time: '16:00', type: 'tarde' },
+  { time: '17:00', type: 'tarde' },
+  { time: '18:00', type: 'tarde' },
+  { time: '19:00', type: 'tarde' }
+];
+
+function generateSchedule() {
+  const listaManha = document.getElementById('lista-manha');
+  const listaTarde = document.getElementById('lista-tarde');
+  if (!listaManha || !listaTarde) return;
+
+  listaManha.innerHTML = '';
+  listaTarde.innerHTML = '';
+
+  availableTimes.forEach(slot => {
+    const isBooked = bookedTimes.includes(slot.time);
+    const html = isBooked
+      ? `<div style="display:flex;justify-content:space-between;width:100%;max-width:320px;align-items:center;">
+           <button class="horario-btn indisponivel">${slot.time}</button>
+           <button class="btn-primary indisponivel">Indisponível</button>
+         </div>`
+      : `<div style="display:flex;justify-content:space-between;width:100%;max-width:320px;align-items:center;">
+           <button class="horario-btn ${selectedTime === slot.time ? 'selected' : ''}"
+                   onclick="selectTimeSlot(this, '${slot.time}')">${slot.time}</button>
+           <button class="btn-primary btn-agendar-pequeno"
+                   onclick="openModalPagamento('${slot.time}')">Agendar</button>
+         </div>`;
+
+    if (slot.type === 'manha') listaManha.insertAdjacentHTML('beforeend', html);
+    else listaTarde.insertAdjacentHTML('beforeend', html);
+  });
+}
+
+function selectTimeSlot(element, time) {
+  if (selectedElement) selectedElement.classList.remove('selected');
+  selectedElement = element;
+  selectedTime = time;
+  element.classList.add('selected');
+}
+
+function openModalPagamento(horario) {
+  selectedTime = horario;
+  const modal = document.getElementById('modalPagamento');
+  const horaEl = document.getElementById('modalHora');
+  if (horaEl) horaEl.textContent = horario;
+  if (modal) modal.style.display = 'flex';
+}
+function closeModalPagamento() {
+  const m = document.getElementById('modalPagamento');
+  if (m) m.style.display = 'none';
+}
+
+function confirmarAgendamento() {
+  if (!selectedTime) {
+    alert('Nenhum horário selecionado.');
+    return;
+  }
+  if (!bookedTimes.includes(selectedTime)) bookedTimes.push(selectedTime);
+  const temp = selectedTime;
+  selectedTime = null;
+  selectedElement = null;
+  generateSchedule();
+  alert(`🎉 Horário das ${temp} agendado com sucesso!`);
+  closeModalPagamento();
+}
+
+/* ============================================================
+   4. PRODUTOS E CARRINHO
+   ============================================================ */
+function parsePrice(priceStr) {
+  return Number(String(priceStr).replace(/[R$\s]/g, '').replace(',', '.')) || 0;
+}
+
+function renderProducts() {
+  const el = document.getElementById('displayCount');
+  const limit = parseInt(el?.value || 50, 10);
+  filterProducts(currentCategory, limit);
+}
+
+function filterProducts(category, limit = 50) {
+  if (typeof category !== 'string') category = 'todas';
+  currentCategory = category;
+
+  // Se o usuário selecionou "todas", usa o limite atual do select (ou 219 se escolhido)
+  const selectEl = document.getElementById('displayCount');
+  if (selectEl && typeof limit === 'number') {
+    // Mantém o valor do select atual para evitar resetar quando clica na categoria
+  }
+
+  const container = document.getElementById('produtos-grid');
+  if (!container) return;
+
+  let list = produtos;
+  if (category !== 'todas') {
+    list = list.filter(p => p.category === category);
+  }
+
+  // Aplica o limite apenas para a aba "todas" (ou se um limite específico for passado)
+  const currentLimit = parseInt(selectEl?.value || limit || 50, 10);
+  if (category === 'todas') {
+    list = list.slice(0, currentLimit);
+  } else {
+    // Para categorias específicas, mostra até o limite escolhido (ou todos se for 219)
+    list = list.slice(0, currentLimit === 219 ? 9999 : currentLimit);
+  }
+
+  container.innerHTML = list.map(p => {
+    const img = `images/${p.imageName}`;
+    return `
+      <div class="product-card">
+        <img src="${img}" alt="${p.title}" onerror="this.onerror=null;this.src='https://placehold.co/300x200/15121C/D4AF37?text=Ahadi';">
+        <h3>${p.title}</h3>
+        <p class="price">${p.price}</p>
+        <button class="btn-primary" onclick="addToCart(${p.id}, '${p.title.replace(/'/g, "\\'")}', '${p.price}')">Adicionar ao Carrinho</button>
+      </div>`;
+  }).join('');
+
+  document.querySelectorAll('.categorias button').forEach(btn => {
+    btn.classList.remove('active');
+    if (btn.getAttribute('onclick')?.includes(`'${currentCategory}'`)) btn.classList.add('active');
+  });
+
+  const titleEl = document.querySelector('#produtos-section h2');
+  if (titleEl) titleEl.textContent = `Produtos de Tabacaria (${list.length} de ${produtos.length} Itens)`;
+}
+
+function renderCart() {
+  const cartContainer = document.getElementById('cartItems');
+  if (!cartContainer) return;
+
+  cartContainer.innerHTML = cart.length === 0
+    ? '<p style="color:#ccc;text-align:center;">Seu carrinho está vazio.</p>'
+    : cart.map((item, idx) => `
+        <div class="cart-item">
+          <div class="item-info">
+            <strong>${item.title}</strong><br>
+            <small>R$ ${Number(item.price).toFixed(2).replace('.', ',')} x ${item.quantity}</small>
+          </div>
+          <div class="item-price">R$ ${(item.price * item.quantity).toFixed(2).replace('.', ',')}</div>
+          <button onclick="removeItemFromCart(${idx})" style="background:none;border:none;color:#f00;cursor:pointer;font-weight:bold;">X</button>
+        </div>`).join('');
+
+  updateCartCount();
+  updateCartTotal();
+  localStorage.setItem('cartItems', JSON.stringify(cart));
+}
+
+function addToCart(id, title, price) {
+  const value = parsePrice(price);
+  const existing = cart.find(i => i.id === id);
+  if (existing) existing.quantity += 1;
+  else cart.push({ id, title, price: value, quantity: 1 });
+
+  renderCart();
+  alert(`"${title}" adicionado ao carrinho!`);
+}
+
+function removeItemFromCart(index) {
+  if (index >= 0 && index < cart.length) {
+    cart.splice(index, 1);
+    renderCart();
+  }
+}
+
+function updateCartCount() {
+  const el = document.getElementById('cart-count');
+  if (!el) return;
+  const total = cart.reduce((s, i) => s + i.quantity, 0);
+  el.textContent = total;
+  el.style.display = total > 0 ? 'inline-block' : 'none';
+}
+
+function updateCartTotal() {
+  const el = document.getElementById('cartTotal');
+  if (!el) return;
+  const total = cart.reduce((s, i) => s + Number(i.price) * Number(i.quantity), 0);
+  el.textContent = 'Total: R$ ' + total.toFixed(2).replace('.', ',');
+}
+
+function openCartModal() {
+  const modal = document.getElementById('modalCart');
+  if (modal) {
+    modal.style.display = 'flex';
+    renderCart();
+  }
+}
+function closeCart() {
+  const modal = document.getElementById('modalCart');
+  if (modal) modal.style.display = 'none';
+}
+
+/* ============================================================
+   5. MODAIS VIP / PIX
+   ============================================================ */
+function openModalVIP() {
+  const m = document.getElementById('modalVIP');
+  if (m) m.style.display = 'flex';
+}
+function closeModalVIP() {
+  const m = document.getElementById('modalVIP');
+  if (m) m.style.display = 'none';
+}
+
+function copyPix(idElemento) {
+  const campo = document.getElementById(idElemento);
+  if (!campo) return;
+  campo.select();
+  campo.setSelectionRange(0, 99999);
+  navigator.clipboard.writeText(campo.value)
+    .then(() => alert('Código PIX copiado!'))
+    .catch(() => alert('Erro ao copiar. Selecione e copie manualmente.'));
+}
+
+function redirectToCartWithVip() {
+  openModalVIP();
+}
