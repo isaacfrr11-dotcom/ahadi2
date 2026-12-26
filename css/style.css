@@ -9,32 +9,26 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 :root {
-  /* Fundos */
   --bg-deep: #0A0A0F;
   --bg-card: #15121C;
   --bg-elev: #1F1A2B;
   --bg-input: #1A1626;
 
-  /* Dourado */
   --gold: #D4AF37;
   --gold-hover: #E8C55A;
   --gold-soft: rgba(212, 175, 55, 0.12);
-  --gold-border: rgba(212, 175, 55, 0.25);
+  --gold-border: rgba(212, 175, 55, 0.28);
 
-  /* Roxo */
   --purple: #7C3AED;
   --purple-soft: #A78BFA;
   --purple-bg: rgba(124, 58, 237, 0.12);
 
-  /* Texto */
   --text: #F5F3FF;
   --text-muted: #A79FB8;
 
-  /* Feedback */
   --danger: #EF4444;
   --success: #22C55E;
 
-  /* Estilo */
   --radius-sm: 8px;
   --radius: 14px;
   --radius-lg: 20px;
@@ -43,7 +37,6 @@
   --shadow-gold: 0 8px 32px rgba(212, 175, 55, 0.18);
   --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 
-  /* Fontes */
   --font-body: 'Inter', system-ui, -apple-system, sans-serif;
   --font-title: 'Playfair Display', Georgia, serif;
 }
@@ -69,75 +62,270 @@ a { color: var(--gold); text-decoration: none; transition: color var(--transitio
 a:hover { color: var(--gold-hover); }
 
 img { max-width: 100%; display: block; }
-
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
 
 /* ============================================================
-   BACKGROUND — FOTO VISÍVEL COM FALLBACK SEGURO
-   ============================================================ */
-/* ============================================================
-   BACKGROUND — BG.jpg + Barbeiro.jpg à direita + Névoa animada
-   ============================================================ */
-/* ============================================================
-   BACKGROUND — apenas BG.jpg
+   FUNDO — BG.jpg + Barbeiro.jpg à direita + fusão suave
    ============================================================ */
 .bg-home {
   position: fixed;
   inset: 0;
-  background-image: url('../images/BG.jpg');
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
+  background: url('../images/BG.jpg') center center / cover no-repeat;
   background-color: #0A0A0F;
-  z-index: -2;
+  z-index: -3;
 }
 
-/* Escurecimento suave à esquerda para leitura do texto */
+/* Escurecimento lateral esquerdo para leitura */
 .bg-home::before {
   content: '';
   position: absolute;
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(10, 10, 15, 0.92) 0%,
-    rgba(10, 10, 15, 0.72) 40%,
-    rgba(10, 10, 15, 0.25) 75%,
-    rgba(10, 10, 15, 0.08) 100%
+    rgba(10, 10, 15, 0.94) 0%,
+    rgba(10, 10, 15, 0.78) 36%,
+    rgba(10, 10, 15, 0.32) 68%,
+    rgba(10, 10, 15, 0.14) 100%
   );
   pointer-events: none;
   z-index: 1;
 }
 
+/* Barbeiro.jpg no canto direito com máscara de esmaecimento */
+.bg-home::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 56%;
+  height: 100%;
+  background: url('../images/Barbeiro.jpg') right center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(
+    to left,
+    rgba(0,0,0,1) 42%,
+    rgba(0,0,0,0.75) 68%,
+    rgba(0,0,0,0) 100%
+  );
+  mask-image: linear-gradient(
+    to left,
+    rgba(0,0,0,1) 42%,
+    rgba(0,0,0,0.75) 68%,
+    rgba(0,0,0,0) 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.95;
+}
+
+/* Névoa suave sobre a área direita */
+.bg-home .mist {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 50% at 74% 60%, rgba(245, 243, 255, 0.14) 0%, rgba(245, 243, 255, 0.04) 38%, transparent 70%),
+    radial-gradient(ellipse 42% 38% at 86% 28%, rgba(212, 175, 55, 0.10) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 45% at 58% 86%, rgba(124, 58, 237, 0.12) 0%, transparent 70%);
+  filter: blur(12px);
+  animation: mistFloat 14s ease-in-out infinite alternate;
+}
+
+@keyframes mistFloat {
+  0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; }
+  50%  { transform: translate3d(-16px, 8px, 0) scale(1.04); opacity: 1; }
+  100% { transform: translate3d(8px, -6px, 0) scale(1.02); opacity: 0.9; }
+}
+
 /* ============================================================
-   HEADER ACTIONS (topo direito)
-   ============================================================ */
-/* ============================================================
-   HEADER ACTIONS — agora integrado ao fluxo, sem cobrir a navbar
+   HEADER ACTIONS — em linha própria acima da navbar (não cobre links)
    ============================================================ */
 .header-actions {
   position: static;
   width: 100%;
   display: flex;
   justify-content: flex-end;
-  padding: 10px 24px 0;
+  padding: 12px 28px 0;
   background: transparent;
   z-index: 5;
 }
 
 .login-create-row {
   display: flex;
+  justify-content: flex-end;
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
-  justify-content: flex-end;
 }
 
-/* Garante que a navbar fique sempre visível e abaixo do header de ações */
-.navbar {
-  position: sticky;
-  top: 0;
-  z-index: 20;
+.btn-vip-header {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--gold), var(--gold-hover));
+  color: #0A0A0F;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
 }
+.btn-vip-header:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-gold);
+  color: #0A0A0F;
+}
+
+.action-icon {
+  font-size: 22px;
+  cursor: pointer;
+  position: relative;
+  color: var(--text);
+  transition: color var(--transition), transform var(--transition);
+  padding: 7px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.action-icon:hover { color: var(--gold); transform: scale(1.05); }
+
+/* Trava definitiva do bloco de usuário quando oculto */
+#user-status[style*="display: none"],
+#user-status[style*="display:none"] {
+  display: none !important;
+}
+
+.cart-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: var(--danger);
+  color: #fff;
+  border-radius: 999px;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  display: none;
+  border: 2px solid var(--bg-deep);
+}
+
+.create-account-btn {
+  font-size: 13px;
+  cursor: pointer;
+  background: var(--purple);
+  color: #fff;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: background var(--transition), transform var(--transition);
+}
+.create-account-btn:hover { background: var(--purple-soft); transform: translateY(-1px); }
+
+/* ============================================================
+   PAINEL DE LOGIN FLUTUANTE (fechado por padrão, canto direito)
+   ============================================================ */
+.login-panel {
+  position: fixed;
+  right: 24px;
+  top: 74px;
+  width: 290px;
+  background: rgba(21, 18, 28, 0.97);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius);
+  padding: 22px 18px 18px;
+  display: none;
+  z-index: 60;
+  box-shadow: var(--shadow);
+}
+.login-panel.open { display: block; }
+.login-panel h3 { margin: 0 0 6px; color: var(--gold); text-align: center; }
+
+.login-panel input,
+.login-panel button {
+  width: 100%;
+  height: 42px;
+  font-size: 14px;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+}
+.login-panel input {
+  margin-top: 10px;
+  padding: 0 12px;
+  background: var(--bg-input);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  transition: border-color var(--transition), background var(--transition);
+}
+.login-panel input::placeholder { color: var(--text-muted); }
+.login-panel input:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: var(--bg-elev);
+}
+.login-panel button {
+  margin-top: 12px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--transition), background var(--transition);
+}
+.btn-login {
+  background: linear-gradient(135deg, var(--gold), var(--gold-hover));
+  color: #0A0A0F;
+}
+.btn-login:hover { transform: translateY(-1px); }
+
+.btn-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #fff;
+  color: #3c4043;
+  border: 1px solid #dadce0;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.btn-google:hover { background: #f8f9fa; border-color: #d2e3fc; }
+
+.close-login {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--gold);
+  cursor: pointer;
+  line-height: 1;
+  padding: 4px;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  transition: color var(--transition), transform var(--transition);
+}
+.close-login:hover { color: var(--gold-hover); transform: rotate(90deg); }
+
+.g-blue { color: #4285F4; }
+.g-red { color: #EA4335; }
+.g-yellow { color: #FBBC05; }
+.g-green { color: #34A853; }
+
 /* ============================================================
    NAVBAR
    ============================================================ */
@@ -145,10 +333,10 @@ img { max-width: 100%; display: block; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 40px;
+  padding: 16px 40px;
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 20;
   background: rgba(10, 10, 15, 0.82);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -185,18 +373,6 @@ img { max-width: 100%; display: block; }
   background: rgba(255, 255, 255, 0.06);
 }
 
-.navbar > a:not(.logo) {
-  color: var(--text-muted);
-  padding: 8px 14px;
-  border-radius: 999px;
-  font-size: 14px;
-  font-weight: 500;
-}
-.navbar > a:not(.logo):hover {
-  color: var(--text);
-  background: rgba(255, 255, 255, 0.06);
-}
-
 /* ============================================================
    CONTEÚDO / SEÇÕES
    ============================================================ */
@@ -205,7 +381,7 @@ img { max-width: 100%; display: block; }
   max-width: 1200px;
   margin: auto;
   position: relative;
-  z-index: 1;
+  z-index: 4;
 }
 
 .section-card {
@@ -232,7 +408,7 @@ img { max-width: 100%; display: block; }
    HERO
    ============================================================ */
 .hero-section {
-  min-height: calc(100vh - 72px);
+  min-height: calc(100vh - 140px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -315,7 +491,7 @@ img { max-width: 100%; display: block; }
   border: 1px solid rgba(212, 175, 55, 0.15);
   border-radius: var(--radius-lg);
   position: relative;
-  z-index: 1;
+  z-index: 4;
 }
 
 .stat-item { text-align: center; }
@@ -691,36 +867,25 @@ img { max-width: 100%; display: block; }
 /* ============================================================
    RESPONSIVO
    ============================================================ */
-@media (max-width: 1100px) {
-  .header-actions {
-    position: static;
-    padding: 8px 16px;
-    align-items: flex-end;
-  }
-  .login-create-row {
-    flex-wrap: wrap;
-    justify-content: flex-end;
-  }
-}
-
 @media (max-width: 900px) {
   .navbar { padding: 14px 18px; }
   .navbar .nav-links { gap: 2px; }
   .navbar .nav-links a { padding: 6px 8px; font-size: 13px; }
+  .bg-home::after { width: 100%; opacity: 0.45; }
 }
 
 @media (max-width: 800px) {
   .col-horarios { width: 100%; }
   .horario-btn { width: 100%; max-width: 320px; }
-  .header-actions { right: 12px; top: 12px; }
+  .header-actions { padding: 10px 16px 0; }
   .col-horarios .lista > div { width: 100%; }
   .page-content { padding: 16px; }
   .section-card { padding: 22px 18px; border-radius: var(--radius); }
   .login-panel { right: 12px; width: calc(100vw - 24px); max-width: 320px; }
 
   .hero-section {
-    min-height: 80vh;
-    padding: 100px 24px 60px;
+    min-height: 72vh;
+    padding: 60px 24px 60px;
   }
   .hero-section h1 { font-size: clamp(2rem, 8vw, 2.8rem); }
 
