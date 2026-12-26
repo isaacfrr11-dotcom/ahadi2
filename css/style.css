@@ -108,7 +108,7 @@ img { max-width: 100%; display: block; }
   position: fixed;
   right: 20px;
   top: 14px;
-  z-index: 30;
+  z-index: 40;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -161,6 +161,12 @@ img { max-width: 100%; display: block; }
 }
 .action-icon:hover { color: var(--gold); transform: scale(1.05); }
 
+/* Garante que o status de usuário escondido nunca vaze por cima do CSS */
+#user-status[style*="display: none"],
+#user-status[style*="display:none"] {
+  display: none !important;
+}
+
 .cart-count {
   position: absolute;
   top: -4px;
@@ -205,7 +211,7 @@ img { max-width: 100%; display: block; }
   border-radius: var(--radius);
   padding: 22px 18px 18px;
   display: none;
-  z-index: 30;
+  z-index: 50;
   box-shadow: var(--shadow);
 }
 .login-panel.open { display: block; }
@@ -703,7 +709,7 @@ img { max-width: 100%; display: block; }
 }
 
 /* ============================================================
-   MODAIS (CORRIGIDO: exibe corretamente com display:flex via JS)
+   MODAIS
    ============================================================ */
 .modal-overlay {
   position: fixed;
@@ -838,6 +844,18 @@ img { max-width: 100%; display: block; }
 /* ============================================================
    RESPONSIVO
    ============================================================ */
+@media (max-width: 1100px) {
+  .header-actions {
+    position: static;
+    padding: 8px 16px;
+    align-items: flex-end;
+  }
+  .login-create-row {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}
+
 @media (max-width: 900px) {
   .navbar { padding: 14px 18px; }
   .navbar .nav-links { gap: 2px; }
