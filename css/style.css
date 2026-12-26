@@ -163,193 +163,33 @@ img { max-width: 100%; display: block; }
 /* ============================================================
    HEADER ACTIONS (topo direito)
    ============================================================ */
+/* ============================================================
+   HEADER ACTIONS — agora integrado ao fluxo, sem cobrir a navbar
+   ============================================================ */
 .header-actions {
-  position: fixed;
-  right: 20px;
-  top: 14px;
-  z-index: 40;
+  position: static;
+  width: 100%;
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
+  justify-content: flex-end;
+  padding: 10px 24px 0;
+  background: transparent;
+  z-index: 5;
 }
 
 .login-create-row {
   display: flex;
-  justify-content: flex-end;
   align-items: center;
   gap: 12px;
-  width: 100%;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
-.btn-vip-header {
-  font-size: 13px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  cursor: pointer;
-  background: linear-gradient(135deg, var(--gold), var(--gold-hover));
-  color: #0A0A0F;
-  border: none;
-  padding: 9px 16px;
-  border-radius: 999px;
-  font-weight: 700;
-  text-decoration: none;
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition), box-shadow var(--transition);
+/* Garante que a navbar fique sempre visível e abaixo do header de ações */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
 }
-.btn-vip-header:hover {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-gold);
-  color: #0A0A0F;
-}
-
-.action-icon {
-  font-size: 22px;
-  cursor: pointer;
-  position: relative;
-  color: var(--text);
-  transition: color var(--transition), transform var(--transition);
-  padding: 7px;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.action-icon:hover { color: var(--gold); transform: scale(1.05); }
-
-/* Garante que o status de usuário escondido nunca vaze por cima do CSS */
-#user-status[style*="display: none"],
-#user-status[style*="display:none"] {
-  display: none !important;
-}
-
-.cart-count {
-  position: absolute;
-  top: -4px;
-  right: -4px;
-  background: var(--danger);
-  color: #fff;
-  border-radius: 999px;
-  padding: 2px 6px;
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1;
-  display: none;
-  border: 2px solid var(--bg-deep);
-}
-
-.create-account-btn {
-  font-size: 13px;
-  cursor: pointer;
-  background: var(--purple);
-  color: #fff;
-  border: none;
-  padding: 9px 16px;
-  border-radius: 999px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  transition: background var(--transition), transform var(--transition);
-}
-.create-account-btn:hover { background: var(--purple-soft); transform: translateY(-1px); }
-
-/* ============================================================
-   PAINEL DE LOGIN FLUTUANTE
-   ============================================================ */
-.login-panel {
-  position: fixed;
-  right: 20px;
-  top: 64px;
-  width: 280px;
-  background: rgba(21, 18, 28, 0.97);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--gold-border);
-  border-radius: var(--radius);
-  padding: 22px 18px 18px;
-  display: none;
-  z-index: 50;
-  box-shadow: var(--shadow);
-}
-.login-panel.open { display: block; }
-.login-panel h3 { margin: 0 0 6px; color: var(--gold); text-align: center; }
-
-.login-panel input,
-.login-panel button {
-  width: 100%;
-  height: 42px;
-  font-size: 14px;
-  border-radius: var(--radius-sm);
-  font-family: inherit;
-}
-.login-panel input {
-  margin-top: 10px;
-  padding: 0 12px;
-  background: var(--bg-input);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  color: var(--text);
-  transition: border-color var(--transition), background var(--transition);
-}
-.login-panel input::placeholder { color: var(--text-muted); }
-.login-panel input:focus {
-  outline: none;
-  border-color: var(--gold);
-  background: var(--bg-elev);
-}
-.login-panel button {
-  margin-top: 12px;
-  border: none;
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform var(--transition), background var(--transition);
-}
-.btn-login {
-  background: linear-gradient(135deg, var(--gold), var(--gold-hover));
-  color: #0A0A0F;
-}
-.btn-login:hover { transform: translateY(-1px); }
-
-.btn-google {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  background: #fff;
-  color: #3c4043;
-  border: 1px solid #dadce0;
-  padding: 10px;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-}
-.btn-google:hover { background: #f8f9fa; border-color: #d2e3fc; }
-
-.close-login {
-  position: absolute;
-  top: 10px;
-  right: 12px;
-  background: transparent;
-  border: none;
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--gold);
-  cursor: pointer;
-  line-height: 1;
-  padding: 4px;
-  width: auto !important;
-  height: auto !important;
-  margin: 0 !important;
-  transition: color var(--transition), transform var(--transition);
-}
-.close-login:hover { color: var(--gold-hover); transform: rotate(90deg); }
-
-.g-blue { color: #4285F4; }
-.g-red { color: #EA4335; }
-.g-yellow { color: #FBBC05; }
-.g-green { color: #34A853; }
-
 /* ============================================================
    NAVBAR
    ============================================================ */
