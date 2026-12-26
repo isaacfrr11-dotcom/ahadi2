@@ -75,30 +75,89 @@ img { max-width: 100%; display: block; }
 /* ============================================================
    BACKGROUND — FOTO VISÍVEL COM FALLBACK SEGURO
    ============================================================ */
+/* ============================================================
+   BACKGROUND — BG.jpg + Barbeiro.jpg à direita + Névoa animada
+   ============================================================ */
 .bg-home {
   position: fixed;
   inset: 0;
   background:
     url('../images/BG.jpg') center/cover no-repeat,
-    url('../images/bg.jpg') center/cover no-repeat,
-    url('../images/BG.png') center/cover no-repeat,
     radial-gradient(circle at 30% 20%, #1F1A2B 0%, #0A0A0F 70%);
   background-color: #0A0A0F;
-  z-index: -2;
+  z-index: -3;
 }
 
-.bg-home::after {
+/* Escurecimento lateral para leitura do texto à esquerda */
+.bg-home::before {
   content: '';
   position: absolute;
   inset: 0;
   background: linear-gradient(
     90deg,
     rgba(10, 10, 15, 0.94) 0%,
-    rgba(10, 10, 15, 0.78) 35%,
-    rgba(10, 10, 15, 0.35) 65%,
-    rgba(10, 10, 15, 0.10) 100%
+    rgba(10, 10, 15, 0.78) 38%,
+    rgba(10, 10, 15, 0.30) 68%,
+    rgba(10, 10, 15, 0.12) 100%
   );
   pointer-events: none;
+  z-index: 1;
+}
+
+/* Imagem do Barbeiro no canto direito com fusão suave */
+.bg-home::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 58%;
+  height: 100%;
+  background: url('../images/Barbeiro.jpg') right center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(
+    to left,
+    rgba(0, 0, 0, 1) 45%,
+    rgba(0, 0, 0, 0.75) 68%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    to left,
+    rgba(0, 0, 0, 1) 45%,
+    rgba(0, 0, 0, 0.75) 68%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.95;
+}
+
+/* Névoa/fumaça sobre a imagem do barbeiro */
+.bg-home .mist {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 55% at 72% 62%, rgba(245, 243, 255, 0.14) 0%, rgba(245, 243, 255, 0.04) 38%, transparent 70%),
+    radial-gradient(ellipse 45% 40% at 85% 28%, rgba(212, 175, 55, 0.10) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 50% at 55% 85%, rgba(124, 58, 237, 0.12) 0%, transparent 70%);
+  filter: blur(12px);
+  animation: mistFloat 14s ease-in-out infinite alternate;
+}
+
+@keyframes mistFloat {
+  0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; }
+  50%  { transform: translate3d(-18px, 10px, 0) scale(1.04); opacity: 1; }
+  100% { transform: translate3d(10px, -8px, 0) scale(1.02); opacity: 0.9; }
+}
+
+@media (max-width: 900px) {
+  .bg-home::after {
+    width: 100%;
+    opacity: 0.45;
+  }
+  .bg-home .mist {
+    filter: blur(18px);
+  }
 }
 
 /* ============================================================
