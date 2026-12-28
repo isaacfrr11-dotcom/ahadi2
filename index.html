@@ -7,115 +7,19 @@
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="icon" type="image/jpeg" href="images/Icone.jpg" />
-
-    <style>
-        /* Fundo garantido direto no HTML (se o CSS falhar, este permanece) */
-        html, body {
-            margin: 0;
-            padding: 0;
-            min-height: 100%;
-            background-color: #0A0A0F;
-            color: #F5F3FF;
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-        }
-
-        .bg-layer {
-            position: fixed;
-            inset: 0;
-            z-index: -3;
-            overflow: hidden;
-            pointer-events: none;
-        }
-
-        /* Imagem de fundo principal */
-        .bg-layer .bg-img {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center center;
-            display: block;
-        }
-
-        /* Escurecimento lateral esquerdo para leitura do hero */
-        .bg-layer .bg-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                90deg,
-                rgba(10, 10, 15, 0.94) 0%,
-                rgba(10, 10, 15, 0.78) 36%,
-                rgba(10, 10, 15, 0.32) 68%,
-                rgba(10, 10, 15, 0.14) 100%
-            );
-            z-index: 1;
-        }
-
-        /* Barbeiro à direita com fusão suave */
-        .bg-layer .bg-barber {
-            position: absolute;
-            top: 0;
-            right: 0;
-            height: 100%;
-            width: 56%;
-            object-fit: cover;
-            object-position: right center;
-            z-index: 2;
-            opacity: 0.96;
-            -webkit-mask-image: linear-gradient(
-                to left,
-                rgba(0,0,0,1) 42%,
-                rgba(0,0,0,0.75) 68%,
-                rgba(0,0,0,0) 100%
-            );
-            mask-image: linear-gradient(
-                to left,
-                rgba(0,0,0,1) 42%,
-                rgba(0,0,0,0.75) 68%,
-                rgba(0,0,0,0) 100%
-            );
-        }
-
-        /* Névoa suave sobre a área direita */
-        .bg-layer .bg-mist {
-            position: absolute;
-            inset: 0;
-            z-index: 3;
-            background:
-                radial-gradient(ellipse 55% 50% at 74% 60%, rgba(245, 243, 255, 0.14) 0%, rgba(245, 243, 255, 0.04) 38%, transparent 70%),
-                radial-gradient(ellipse 42% 38% at 86% 28%, rgba(212, 175, 55, 0.10) 0%, transparent 65%),
-                radial-gradient(ellipse 50% 45% at 58% 86%, rgba(124, 58, 237, 0.12) 0%, transparent 70%);
-            filter: blur(12px);
-            animation: ahadiMist 14s ease-in-out infinite alternate;
-        }
-
-        @keyframes ahadiMist {
-            0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; }
-            50%  { transform: translate3d(-16px, 8px, 0) scale(1.04); opacity: 1; }
-            100% { transform: translate3d(8px, -6px, 0) scale(1.02); opacity: 0.9; }
-        }
-
-        /* Garante que o status de usuário escondido não vaze */
-        #user-status[style*="display: none"],
-        #user-status[style*="display:none"] {
-            display: none !important;
-        }
-
-        @media (max-width: 900px) {
-            .bg-layer .bg-barber { width: 100%; opacity: 0.45; }
-            .bg-layer .bg-mist { filter: blur(18px); }
-        }
-    </style>
 </head>
 <body>
 
-<!-- ===== FUNDO GARANTIDO (BG.jpg + Barbeiro.jpg + névoa) ===== -->
-<div class="bg-layer" aria-hidden="true">
-    <img class="bg-img" src="images/BG.jpg" alt="" onerror="this.style.display='none'">
-    <div class="bg-overlay"></div>
-    <img class="bg-barber" src="images/Barbeiro.jpg" alt="" onerror="this.style.display='none'">
-    <div class="bg-mist"></div>
+<!-- ===== FUNDO FORÇADO (BG.jpg + Barbeiro.jpg + névoa) ===== -->
+<div style="position:fixed;inset:0;z-index:-3;overflow:hidden;pointer-events:none;">
+  <img src="images/BG.jpg"
+       alt=""
+       style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;">
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,15,0.94) 0%,rgba(10,10,15,0.78) 36%,rgba(10,10,15,0.32) 68%,rgba(10,10,15,0.14) 100%);"></div>
+  <img src="images/Barbeiro.jpg"
+       alt=""
+       style="position:absolute;top:0;right:0;height:100%;width:56%;object-fit:cover;object-position:right center;opacity:0.96;-webkit-mask-image:linear-gradient(to left,rgba(0,0,0,1) 42%,rgba(0,0,0,0.75) 68%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(to left,rgba(0,0,0,1) 42%,rgba(0,0,0,0.75) 68%,rgba(0,0,0,0) 100%);">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 55% 50% at 74% 60%,rgba(245,243,255,0.14) 0%,rgba(245,243,255,0.04) 38%,transparent 70%),radial-gradient(ellipse 42% 38% at 86% 28%,rgba(212,175,55,0.10) 0%,transparent 65%),radial-gradient(ellipse 50% 45% at 58% 86%,rgba(124,58,237,0.12) 0%,transparent 70%);filter:blur(12px);"></div>
 </div>
 
 <!-- ===== HEADER ACTIONS (topo direito) ===== -->
