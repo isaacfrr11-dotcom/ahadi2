@@ -5,7 +5,7 @@ let selectedTime = null;
 let selectedElement = null;
 let bookedTimes = [];
 let currentCategory = 'todas';
-let cart = JSON.parse(localStorage.getItem('cartItems')) || [];
+let cart = [];
 
 const BASE_URL = window.location.hostname === 'localhost'
   ? 'http://localhost:3000'
