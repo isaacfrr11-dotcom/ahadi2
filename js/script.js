@@ -546,7 +546,6 @@ function renderCart() {
 
   updateCartCount();
   updateCartTotal();
-  localStorage.setItem('cartItems', JSON.stringify(cart));
 }
 
 function addToCart(id, title, price) {
