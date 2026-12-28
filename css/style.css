@@ -391,7 +391,8 @@ img { max-width: 100%; display: block; }
 .g-green { color: #34A853; }
 
 /* ============================================================
-   NAVBAR
+/* ============================================================
+   NAVBAR — dourada
    ============================================================ */
 .navbar {
   display: flex;
@@ -401,10 +402,17 @@ img { max-width: 100%; display: block; }
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(10, 10, 15, 0.82);
+  background: linear-gradient(
+    180deg,
+    rgba(30, 24, 10, 0.92) 0%,
+    rgba(18, 14, 6, 0.90) 100%
+  );
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.55);
+  box-shadow:
+    0 2px 14px rgba(212, 175, 55, 0.18),
+    inset 0 -1px 0 rgba(232, 197, 90, 0.35);
 }
 
 .navbar .logo {
