@@ -10,19 +10,15 @@
 </head>
 <body>
 
-<!-- ===== FUNDO FORÇADO (BG.jpg + Barbeiro.jpg + névoa) ===== -->
-<div style="position:fixed;inset:0;z-index:-3;overflow:hidden;pointer-events:none;">
-  <img src="images/BG.jpg"
-       alt=""
-       style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;">
-  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,15,0.94) 0%,rgba(10,10,15,0.78) 36%,rgba(10,10,15,0.32) 68%,rgba(10,10,15,0.14) 100%);"></div>
-  <img src="images/Barbeiro.jpg"
-       alt=""
-       style="position:absolute;top:0;right:0;height:100%;width:56%;object-fit:cover;object-position:right center;opacity:0.96;-webkit-mask-image:linear-gradient(to left,rgba(0,0,0,1) 42%,rgba(0,0,0,0.75) 68%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(to left,rgba(0,0,0,1) 42%,rgba(0,0,0,0.75) 68%,rgba(0,0,0,0) 100%);">
-  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 55% 50% at 74% 60%,rgba(245,243,255,0.14) 0%,rgba(245,243,255,0.04) 38%,transparent 70%),radial-gradient(ellipse 42% 38% at 86% 28%,rgba(212,175,55,0.10) 0%,transparent 65%),radial-gradient(ellipse 50% 45% at 58% 86%,rgba(124,58,237,0.12) 0%,transparent 70%);filter:blur(12px);"></div>
+<!-- ===== FUNDO ===== -->
+<div id="bg-fixed">
+  <img id="bg-img" src="images/BG.jpg" alt="" />
+  <div id="bg-overlay"></div>
+  <img id="bg-barber" src="images/Barbeiro.jpg" alt="" />
+  <div id="bg-mist"></div>
 </div>
 
-<!-- ===== HEADER ACTIONS (topo direito) ===== -->
+<!-- ===== HEADER ACTIONS ===== -->
 <div class="header-actions">
     <div class="login-create-row">
         <a href="#" class="btn-vip-header" onclick="redirectToCartWithVip(); return false;">Seja um membro VIP!</a>
